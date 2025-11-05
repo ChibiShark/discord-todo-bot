@@ -11,11 +11,12 @@ intents = discord.Intents.default()
 intents.message_content = True
 bot = commands.Bot(command_prefix="!", intents=intents)
 
-# ⚠️ Remplace <MONGO_PASSWORD> par ton mot de passe dans Render (variable d'environnement)
-MONGO_URI = "mongodb+srv://botuser:<MONGO_PASSWORD>@cluster0.7zsxfxq.mongodb.net/?appName=Cluster0"
+# ⚠️ Token et MongoDB via variables d'environnement
+MONGO_URI = os.getenv("MONGO_URI")  # ex: mongodb+srv://botuser:<MONGO_PASSWORD>@cluster0.7zsxfxq.mongodb.net/?appName=Cluster0
 client = MongoClient(MONGO_URI)
-db = client['todo_bot']
-collection = db['tasks']
+db = client['todo_bot']           # nom de la base
+collection = db['tasks']          # collection pour les tâches
+DISCORD_TOKEN = os.getenv("DISCORD_TOKEN")
 
 # -----------------------
 # VUE INTERACTIVE
@@ -87,6 +88,4 @@ async def clear(ctx):
 # -----------------------
 # LANCEMENT DU BOT
 # -----------------------
-# ⚠️ Remplace <DISCORD_BOT_TOKEN> par ton token dans Render (variable d'environnement)
-DISCORD_BOT_TOKEN = "<DISCORD_BOT_TOKEN>"
-bot.run(DISCORD_BOT_TOKEN)
+bot.run(DISCORD_TOKEN)
