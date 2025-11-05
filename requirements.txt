@@ -1,3 +1,10 @@
+<<<<<<< HEAD
 discord.py
 pymongo
 dnspython
+=======
+discord.py
+pymongo
+dnspython
+bson
+>>>>>>> 2544c07160471319eda3c0e3bd1e8abe4c0d1dcb
